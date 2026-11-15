@@ -1,0 +1,4 @@
+=== Triage.java (Complete the Code) ===
+PriorityQueue printed directly (heap order, NOT treatment order): [Arun(S1), Kumar(S2), Latha(S1), Anita(S2), Divya(S3), Ravi(S3), Suresh(S5), Meena(S5)]
+Treatment order: Arun(S1) Latha(S1) Kumar(S2) Anita(S2) Ravi(S3) Divya(S3) Meena(S5) Suresh(S5)
+Hand-worked  : Arun(S1) Latha(S1) Kumar(S2) Anita(S2) Ravi(S3) Divya(S3) Meena(S5) Suresh(S5)

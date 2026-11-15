@@ -1,0 +1,29 @@
+PREDICTIONS (written before running): A=3, B=2, C=3, D=2 (slow), E: contains() false after mutation
+
+TEST 1 - same student scanned 3 times (101,102,101):
+  equals only            -> size 3   (expected 2 if correct)
+  equals + hashCode      -> size 2
+  hashCode only          -> size 3
+  equals + constant hash -> size 2
+
+TEST 2 - lookup of an equal object with contains():
+  equals only: false   | correct pair: true
+  (two equal SA objects: equals = true, same hashCode = false)
+
+TEST 3 - mutate a field used in hashCode AFTER adding:
+  contains(same object s)   : false   <- object is lost in its old bucket
+  contains(new SE("101"))   : false   <- right bucket, but equals fails
+  set size still            : 1   (a 'ghost' entry)
+  after adding 999 again    : size 2   (duplicate 999 now exists)
+
+TEST 4 (bonus) - cost of a bad (constant) hashCode, 20,000 adds + lookups:
+  n=2000   good hash     7.82 ms | constant hash    249.36 ms
+  n=20000  good hash    39.54 ms | constant hash   5364.07 ms
+
+ALTERNATIVES - TreeSet(Comparator on regNo) and HashMap<String,Student>:
+  TreeSet (no hashCode needed) size = 2 | HashMap<String,..> size = 2
+
+Scaling (n unique scans, 3 passes of n scans each):
+  n=10000    HashSet      3.7 ms (10000) | TreeSet     38.1 ms (10000) | HashMap      0.7 ms (10000)
+  n=100000   HashSet     32.2 ms (100000) | TreeSet    171.5 ms (100000) | HashMap     50.4 ms (100000)
+  n=1000000  HashSet    333.2 ms (1000000) | TreeSet    810.6 ms (1000000) | HashMap    245.0 ms (1000000)

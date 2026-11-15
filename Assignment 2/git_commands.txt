@@ -1,0 +1,14 @@
+# Run these one task at a time, AFTER you have executed that task on your own machine (the brief checks commit history).
+git init
+git branch -M main
+git add README.md .gitignore && git commit -m "Add README and gitignore"
+git add Q1 && git commit -m "Q1: String vs StringBuilder vs StringBuffer benchmark"
+git add Q2 && git commit -m "Q2: ArrayList vs LinkedList vs ArrayDeque experiments"
+git add Q3 && git commit -m "Q3: hashCode-equals contract experiments and complete-the-code"
+git add Q4 && git commit -m "Q4: Map choice for pharmacy inventory"
+git add Q5 && git commit -m "Q5: generic Leaderboard and comparator design"
+git add Q6 && git commit -m "Q6: triage priority queue, starvation and aging"
+git add Q7 && git commit -m "Q7: diagnose, redesign and validate"
+git add REPORT.md && git commit -m "Add assignment report"
+git remote add origin https://github.com/<your-username>/CSA09-192511039-Assignment2.git
+git push -u origin main

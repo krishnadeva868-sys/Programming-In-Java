@@ -1,0 +1,21 @@
+Java 21.0.12.1
+
+GROWTH: prediction  PriorityQueue add = O(log n), poll = O(log n); sorted LinkedList add = O(n), poll = O(1); 5 FIFO queues both O(1)
+ns per operation, averaged (random severities 1-5):
+  n=1000     PriorityQueue add   128.4 poll   284.3 | FiveQueues add   97.8 poll  154.5 | SortedLinkedList add 4426.5 poll 43.7
+  n=10000    PriorityQueue add    55.6 poll  1074.4 | FiveQueues add  147.2 poll   19.0 | SortedLinkedList add 15720.0 poll 8.7
+  n=100000   PriorityQueue add    54.8 poll   223.1 | FiveQueues add   11.1 poll    8.8 | SortedLinkedList (skipped: O(n) insert too slow)
+  n=1000000  PriorityQueue add    98.3 poll   285.2 | FiveQueues add   58.7 poll    7.0 | SortedLinkedList (skipped: O(n) insert too slow)
+  sorted LinkedList n=1000   add      511.9 ns | poll    3.4 ns
+  sorted LinkedList n=10000  add    15038.3 ns | poll    5.4 ns
+  sorted LinkedList n=30000  add    52671.8 ns | poll   12.6 ns
+
+DEPLOYMENT: 5,000 patients/day (admit all, then serve all):
+  PriorityQueue: 26 ns/admit, 133 ns/serve  => whole day = 0.79 ms of CPU
+
+STARVATION: one S5 patient waiting at t=0; each tick one new S2 patient arrives and one patient is served (10,000 ticks)
+  strict priority : S5 patient served at tick never (within 10000 ticks)
+  aging K=50     : S5 patient served at tick 151   (expected 3K+1 = 151)
+  aging K=500     : S5 patient served at tick 1501   (expected 3K+1 = 1501)
+  aging keeps order for same-time arrivals? S1 before S2 before S5 at same tick:
+    served order severities: 1,3,5
