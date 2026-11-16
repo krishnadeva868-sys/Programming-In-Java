@@ -1,0 +1,20 @@
+--- Changed requirement tests ---
+E-bike flat fee, 30 min                        expected=20.0     actual=20.0     PASS
+E-bike flat fee, 5 hours                       expected=20.0     actual=20.0     PASS
+Van 2h at 10 AM (2 x 30 x 2)                   expected=120.0    actual=120.0    PASS
+Van 2h at 6 PM (car rate 2 x 30)               expected=60.0     actual=60.0     PASS
+Van entering exactly 9:00 is peak              expected=60.0     actual=60.0     PASS
+Van entering exactly 17:00 is off-peak         expected=30.0     actual=30.0     PASS
+Visitor one-day pass (fixed Rs 100)            expected=100.0    actual=100.0    PASS
+--- Old behaviour still works (regression) ---
+Car 90 min                                     expected=60.0     actual=60.0     PASS
+EV 130 min + 10 kWh                            expected=210.0    actual=210.0    PASS
+Monthly pass free                              expected=0.0      actual=0.0      PASS
+--- 5 floors, different slot counts ---
+Total slots across 5 floors                    expected=100      actual=100      PASS
+Last slot on short floor 2 used (floor,slot)   expected=1,1      actual=1,1      PASS
+Next vehicle -> full                           expected=null     actual=null     PASS
+--- Invalid ---
+Unknown type                                   expected=exception actual=exception PASS
+
+Summary: 14 passed, 0 failed

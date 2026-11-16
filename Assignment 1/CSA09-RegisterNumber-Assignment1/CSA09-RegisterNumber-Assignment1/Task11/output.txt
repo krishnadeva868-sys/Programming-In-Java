@@ -1,0 +1,24 @@
+--- Normal operation ---
+TwoWheeler 130 min (3h x 10)               expected=30.0       actual=30.0       PASS
+Car 90 min (2h x 30)                       expected=60.0       actual=60.0       PASS
+EV 130 min + 10 kWh (3x40 + 90)            expected=210.0      actual=210.0      PASS
+Monthly pass holder parks free             expected=0.0        actual=0.0        PASS
+--- Boundary cases ---
+Zero-minute stay                           expected=0.0        actual=0.0        PASS
+Exactly 60 min (slab boundary)             expected=30.0       actual=30.0       PASS
+61 min (next slab)                         expected=60.0       actual=60.0       PASS
+Daily maximum (20 h capped at 8 h)         expected=240.0      actual=240.0      PASS
+Facility full -> null ticket               expected=null       actual=null       PASS
+Slot reused after exit                     expected=true       actual=true       PASS
+--- Invalid cases ---
+Unknown vehicle type                       expected=exception  actual=exception  PASS
+Duplicate reg number                       expected=exception  actual=exception  PASS
+Invalid slot number release(9,9)           expected=false      actual=false      PASS
+Negative floor release(-1,0)               expected=false      actual=false      PASS
+Release already-free slot                  expected=false      actual=false      PASS
+Negative minutes                           expected=exception  actual=exception  PASS
+--- Object-class methods ---
+Same regNo, different type equal           expected=true       actual=true       PASS
+Ticket numbers unique and increasing       expected=true       actual=true       PASS
+
+Summary: 18 passed, 0 failed
