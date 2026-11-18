@@ -1,0 +1,13 @@
+Java 21.0.12.1
+
+== 1. Opposite transfers WITHOUT lock ordering ==
+unsafe : T1 alive=true, T2 alive=true, deadlocked threads found=2
+   T1 (A->B) is BLOCKED, waits for Wallets$Wallet@6e8cf4c6 held by T2 (B->A)
+   T2 (B->A) is BLOCKED, waits for Wallets$Wallet@3d494fbf held by T1 (A->B)
+
+== 2. Same transfers WITH lock ordering ==
+ordered: T1 alive=false, T2 alive=false, deadlocked threads found=0
+   balances A=950 B=1050 (total 2000)
+
+== 3. Stress: 4 threads x 20,000 random transfers among 5 wallets (ordered) ==
+finished in 30 ms, total money = 5000 (expected 5000), no deadlock

@@ -1,0 +1,5 @@
+Station-4 isDaemon = true
+Station-2 finished 20 scripts
+Station-3 finished 20 scripts
+Station-1 finished 20 scripts
+main() ends now; Station-4 alive = true

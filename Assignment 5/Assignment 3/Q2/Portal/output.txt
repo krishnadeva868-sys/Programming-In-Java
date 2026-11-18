@@ -1,0 +1,27 @@
+=== Failure scenarios (one per exception) ===
+   [storage] stored answer.pdf for S100
+S1 valid submission         -> exception: -                          | student sees: Submission accepted
+S2 exam window closed       -> exception: ExamClosedException        | student sees: Exam window closed at 2026-11-20T17:00
+S3 student not registered   -> exception: NotRegisteredException     | student sees: S999 is not registered for this course
+S4 file too large           -> exception: FileTooLargeException      | student sees: answer.pdf is 800 KB; the limit is 500 KB
+S5 storage failure          -> exception: SubmissionStorageException | student sees: Sorry, your answer could not be saved. Please try again.
+     logged cause: java.io.IOException: Disk quota exceeded
+
+=== Chaining kept: getCause() and full chained stack trace ===
+getMessage(): Could not store bad_disk.pdf
+getCause():   java.io.IOException: Disk quota exceeded
+SubmissionStorageException: Could not store bad_disk.pdf
+	at StorageLayer.store(ExamPortal.java:30)
+	at ServiceLayer.submit(ExamPortal.java:46)
+	at ExamPortal.main(ExamPortal.java:111)
+Caused by: java.io.IOException: Disk quota exceeded
+	at StorageLayer.store(ExamPortal.java:27)
+	... 2 more
+
+=== Cause lost when re-thrown without it ===
+with cause   : getCause() = java.io.IOException: Disk quota exceeded
+without cause: getCause() = null
+ExamException: Could not store answer
+	at ExamPortal.storeLosingCause(ExamPortal.java:77)
+	at ExamPortal.main(ExamPortal.java:122)
+StorageDemo-style line e.getCause().getMessage() -> NullPointerException

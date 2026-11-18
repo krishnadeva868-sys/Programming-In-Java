@@ -1,0 +1,25 @@
+Java 21.0.12.1, cores = 2
+
+== A. Seats sold by 100 users for 10 seats (correct answer = 10), 10 runs each ==
+Unsafe (plain)                           runs: 10 10 10 10 10 10 10 10 10 10 | wrong runs = 0/10, double bookings = 0
+Unsafe (yield between check/act)         runs: 12 10 10 10 10 10 10 10 10 10 | wrong runs = 1/10, double bookings = 2
+Unsafe (sleep 1 ms between check/act)    runs: 30 36 37 32 40 38 38 16 69 70 | wrong runs = 10/10, double bookings = 306
+synchronized method                      runs: 10 10 10 10 10 10 10 10 10 10 | wrong runs = 0/10, double bookings = 0
+synchronized block                       runs: 10 10 10 10 10 10 10 10 10 10 | wrong runs = 0/10, double bookings = 0
+
+== B. Time per booking, 2 threads x 100,000 bookings, 1,000 seats; median of 7 runs (ns/booking) ==
+  sync method          median    127   min    112   max    159
+  sync block           median    118   min    101   max    134
+  AtomicBoolean[] CAS  median     75   min     72   max     82
+  ReentrantLock        median    144   min    120   max    184
+  ConcurrentHashMap    median    118   min     92   max    210
+
+== C. Time per booking, 8 threads x 100,000 bookings, 1,000 seats; median of 7 runs (ns/booking) ==
+  sync method          median    145   min    130   max    172
+  sync block           median    101   min     93   max    115
+  AtomicBoolean[] CAS  median     82   min     71   max     93
+  ReentrantLock        median    123   min    119   max    130
+  ConcurrentHashMap    median     77   min     72   max     91
+
+== D. Extra space for s = 1,000,000 seats (estimate from object layout) ==
+boolean[] : ~1 MB | AtomicBoolean[]: ~20 MB (16 B object + 4 B ref each) | ConcurrentHashMap: ~48-64 MB (node + boxed key per seat)

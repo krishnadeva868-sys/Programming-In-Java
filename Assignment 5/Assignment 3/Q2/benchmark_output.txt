@@ -1,0 +1,10 @@
+Java 21.0.12.1, n = 100000
+ns to create one exception             with trace       no trace
+stack depth 1                               813.8           52.8
+stack depth 10                              774.0           61.7
+stack depth 100                            4519.7          439.1
+stack depth 500                           17206.2         2737.5
+
+Approx. heap bytes held per exception object (stack depth 20 + test frames):
+  single exception          : 771 bytes
+  exception with 1 cause    : 1571 bytes

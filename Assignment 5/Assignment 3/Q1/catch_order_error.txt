@@ -1,0 +1,4 @@
+CatchOrderError.java:11: error: exception FileNotFoundException has already been caught
+        } catch (FileNotFoundException e) {          // narrow second: unreachable
+          ^
+1 error

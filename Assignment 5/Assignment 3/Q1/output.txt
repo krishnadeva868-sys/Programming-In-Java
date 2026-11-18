@@ -1,0 +1,22 @@
+Test file             acct   amount  | catch block executed                   finally
+T1:
+   Dispensed 1500 for CARD-7788, balance left 3500
+T1   card_reader.txt  1001   "1500"  | none                                   executed
+T2:
+   Please type digits only: For input string: "abc"
+T2   card_reader.txt  1001   "abc"   | NumberFormatException                  executed
+T3:
+   Invalid amount: Amount must be positive: -200
+T3   card_reader.txt  1001   "-200"  | IllegalArgumentException               executed
+T4:
+   Refused: Balance 200 is less than 500
+T4   card_reader.txt  1002   "500"   | InsufficientFundsException (multi-catch) executed
+T5:
+   Card reader not available: no_card.txt (No such file or directory)
+T5   no_card.txt      1001   "100"   | FileNotFoundException                  executed
+T6:
+   Refused: Account 9999 not found
+T6   card_reader.txt  9999   "100"   | AccountNotFoundException (multi-catch) executed
+T7:
+   Please type digits only: For input string: ""
+T7   card_reader.txt  1001   ""      | NumberFormatException                  executed

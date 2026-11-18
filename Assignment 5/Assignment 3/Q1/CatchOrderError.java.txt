@@ -1,0 +1,15 @@
+import java.io.*;
+
+/** Broader catch placed before the narrower one: this does NOT compile.
+ *  Saved as .txt so the folder still compiles; copy to CatchOrderError.java to reproduce. */
+public class CatchOrderError {
+    public static void main(String[] args) {
+        try {
+            new FileReader("card_reader.txt");
+        } catch (IOException e) {                    // broad first
+            System.out.println("broad");
+        } catch (FileNotFoundException e) {          // narrow second: unreachable
+            System.out.println("narrow");
+        }
+    }
+}

@@ -1,0 +1,18 @@
+Java 21.0.12.1
+
+== 1. ArrayBlockingQueue(5): functional check ==
+Sum of tokens collected: 210 (expected 210)
+
+== 2. Time per put+take pair, 1 cook + 2 students, 200,000 tokens (ns per operation), 5 runs ==
+run 1: wait/notifyAll    2902 ns | ArrayBlockingQueue    3869 ns
+run 2: wait/notifyAll    2558 ns | ArrayBlockingQueue    3049 ns
+run 3: wait/notifyAll    2636 ns | ArrayBlockingQueue    4285 ns
+run 4: wait/notifyAll    2627 ns | ArrayBlockingQueue    4357 ns
+run 5: wait/notifyAll    2622 ns | ArrayBlockingQueue    4326 ns
+
+== 3. Opposite transfers, 2 threads x 20,000 each (ns per transfer) ==
+run 1: lock ordering     122 ns | tryLock(20 ms)     141 ns  (tryLock back-offs: 0)
+run 2: lock ordering      85 ns | tryLock(20 ms)     619 ns  (tryLock back-offs: 1)
+run 3: lock ordering      92 ns | tryLock(20 ms)     634 ns  (tryLock back-offs: 2)
+run 4: lock ordering      67 ns | tryLock(20 ms)      69 ns  (tryLock back-offs: 0)
+run 5: lock ordering      50 ns | tryLock(20 ms)      51 ns  (tryLock back-offs: 0)

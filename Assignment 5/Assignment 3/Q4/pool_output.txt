@@ -1,0 +1,10 @@
+Java 21.0.12.1, n = 200 scripts, 5 ms per script
+Approach                           measured (ms)  n/p x 5 ms    
+fixed pool, p = 1                  1039           1000          
+fixed pool, p = 2                  517            500           
+fixed pool, p = 4                  258            250           
+fixed pool, p = 8                  129            125           
+fixed pool, p = 16                 68             65            
+4 hand-made Thread stations        258            250           
+Peak live threads in this JVM so far: 22
+Default thread stack size reserved per thread: 1024 KB on 64-bit Linux (-Xss1m)

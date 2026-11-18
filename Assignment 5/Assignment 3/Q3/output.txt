@@ -1,0 +1,29 @@
+=== 1. Same input, no failure: all three versions must give the same report ===
+manual (leaky)             completed                                                              handles left open = 0
+manual (finally)           completed                                                              handles left open = 0
+try-with-resources         completed                                                              handles left open = 0
+Reports identical: true
+input/store1.txt 1314.99
+input/store2.txt 1010.00
+input/store3.txt 3494.00
+TOTAL 5818.99
+
+=== 2. Failing input: 2nd file has a bad number (store_bad.txt line 2) ===
+manual (leaky)             failed: Bad data in input/store_bad.txt line 2 (cause: java.lang.NumberFormatException: For input string: "two") handles left open = 2
+manual (finally)           failed: Bad data in input/store_bad.txt line 2 (cause: java.lang.NumberFormatException: For input string: "two") handles left open = 0
+try-with-resources         failed: Bad data in input/store_bad.txt line 2 (cause: java.lang.NumberFormatException: For input string: "two") handles left open = 0
+
+=== 3. Failing input: 2nd file is missing ===
+manual (leaky)             failed: input/store_missing.txt (No such file or directory) (cause: null) handles left open = 1
+manual (finally)           failed: input/store_missing.txt (No such file or directory) (cause: null) handles left open = 0
+try-with-resources         failed: input/store_missing.txt (No such file or directory) (cause: null) handles left open = 0
+
+=== 4. Closing order and suppressed exception ===
+   open  A
+   open  B
+   body runs
+   close B
+   close A
+primary exception : java.lang.IllegalStateException: body failed
+suppressed        : java.io.IOException: close() of B failed
+suppressed        : java.io.IOException: close() of A failed

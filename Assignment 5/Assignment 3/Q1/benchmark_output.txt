@@ -1,0 +1,5 @@
+Java 21.0.12.1, ns per input check, n = 200000
+Case                                   error code      exception
+valid input "1500", stack depth 1            41.2           61.8
+invalid input "abc", stack depth 1           54.3          807.4
+invalid input "abc", stack depth 100          413.7         4247.3

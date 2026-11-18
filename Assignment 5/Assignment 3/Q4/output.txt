@@ -1,0 +1,31 @@
+=== Version A: extends Thread ===
+  states before start(): Station-1=NEW(not alive) Station-2=NEW(not alive) Station-3=NEW(not alive) Station-4=NEW(not alive)
+  states 10 ms after start(): Station-1=TIMED_WAITING(alive) Station-2=TIMED_WAITING(alive) Station-3=TIMED_WAITING(alive) Station-4=TIMED_WAITING(alive)
+  Station-1 finished: 30 scripts (running on thread Station-1)
+  Station-2 finished: 32 scripts (running on thread Station-2)
+  Station-3 finished: 34 scripts (running on thread Station-3)
+  Station-4 finished: 36 scripts (running on thread Station-4)
+  states after join(): Station-1=TERMINATED(not alive) Station-2=TERMINATED(not alive) Station-3=TERMINATED(not alive) Station-4=TERMINATED(not alive)
+  Total scanned (printed only after all joins): 132  | finish order: [Station-1, Station-2, Station-3, Station-4]
+
+=== Version B: implements Runnable ===
+  states before start(): Station-1=NEW(not alive) Station-2=NEW(not alive) Station-3=NEW(not alive) Station-4=NEW(not alive)
+  states 10 ms after start(): Station-1=TIMED_WAITING(alive) Station-2=TIMED_WAITING(alive) Station-3=TIMED_WAITING(alive) Station-4=TIMED_WAITING(alive)
+  Station-1 finished: 30 scripts (running on thread Station-1)
+  Station-2 finished: 32 scripts (running on thread Station-2)
+  Station-3 finished: 34 scripts (running on thread Station-3)
+  Station-4 finished: 36 scripts (running on thread Station-4)
+  states after join(): Station-1=TERMINATED(not alive) Station-2=TERMINATED(not alive) Station-3=TERMINATED(not alive) Station-4=TERMINATED(not alive)
+  Total scanned (printed only after all joins): 132  | finish order: [Station-1, Station-2, Station-3, Station-4]
+
+=== Evidence: run() instead of start() ===
+  Station-1 finished: 30 scripts (running on thread main)
+  Station-2 finished: 32 scripts (running on thread main)
+  Station-3 finished: 34 scripts (running on thread main)
+  Station-4 finished: 36 scripts (running on thread main)
+  run() x4 : 280 ms, every station ran on thread main, order always 1,2,3,4: [Station-1, Station-2, Station-3, Station-4]
+  Station-1 finished: 30 scripts (running on thread Station-1)
+  Station-2 finished: 32 scripts (running on thread Station-2)
+  Station-3 finished: 34 scripts (running on thread Station-3)
+  Station-4 finished: 36 scripts (running on thread Station-4)
+  start() x4: 81 ms, four separate threads ran at the same time

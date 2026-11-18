@@ -1,0 +1,32 @@
+Java 21.0.12.1, CPUs = 2
+
+=== A. Same program, 12 runs, default priority: order in which stations finish ===
+run  1: [S2, S1, S3, S4]
+run  2: [S1, S2, S4, S3]
+run  3: [S1, S4, S2, S3]
+run  4: [S4, S2, S1, S3]
+run  5: [S1, S3, S2, S4]
+run  6: [S1, S3, S2, S4]
+run  7: [S3, S4, S2, S1]
+run  8: [S2, S4, S3, S1]
+run  9: [S3, S1, S4, S2]
+run 10: [S4, S3, S1, S2]
+run 11: [S2, S1, S3, S4]
+run 12: [S4, S3, S2, S1]
+distinct orders seen: 10  {[S2, S1, S3, S4]=2, [S1, S2, S4, S3]=1, [S1, S4, S2, S3]=1, [S4, S2, S1, S3]=1, [S1, S3, S2, S4]=2, [S3, S4, S2, S1]=1, [S2, S4, S3, S1]=1, [S3, S1, S4, S2]=1, [S4, S3, S1, S2]=1, [S4, S3, S2, S1]=1}
+
+=== B. Priorities: S1 = MIN (1), S2 = S3 = NORM (5), S4 = MAX (10), 12 runs ===
+run  1: [S1, S3, S2, S4]
+run  2: [S1, S2, S3, S4]
+run  3: [S1, S2, S4, S3]
+run  4: [S4, S3, S1, S2]
+run  5: [S4, S1, S2, S3]
+run  6: [S4, S3, S2, S1]
+run  7: [S3, S1, S2, S4]
+run  8: [S2, S4, S3, S1]
+run  9: [S3, S2, S4, S1]
+run 10: [S1, S4, S2, S3]
+run 11: [S1, S2, S4, S3]
+run 12: [S1, S3, S4, S2]
+distinct orders seen: 11  {[S1, S3, S2, S4]=1, [S1, S2, S3, S4]=1, [S1, S2, S4, S3]=2, [S4, S3, S1, S2]=1, [S4, S1, S2, S3]=1, [S4, S3, S2, S1]=1, [S3, S1, S2, S4]=1, [S2, S4, S3, S1]=1, [S3, S2, S4, S1]=1, [S1, S4, S2, S3]=1, [S1, S3, S4, S2]=1}
+S4 (MAX priority) finished first in 3 of 12 runs
