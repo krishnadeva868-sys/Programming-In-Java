@@ -1,0 +1,5 @@
+=== (a) Text file, 8 writers x 500 lines ===
+expected lines = 4000, well-formed lines = 3991, damaged/merged lines = 9, lines lost = 0
+=== (b) Database, 8 connections x 500 inserts ===
+inserts reported OK = 4000, rows in table (incl. 1 duplicate-id row) = 4001, lost = 0
+same pass id issued by 2 counters at once: accepted = 1, rejected = 1 (PRIMARY KEY)

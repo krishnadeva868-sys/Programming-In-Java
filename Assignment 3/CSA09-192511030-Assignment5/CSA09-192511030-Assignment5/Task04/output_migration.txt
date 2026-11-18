@@ -1,0 +1,32 @@
+=== Validation ===
+lines read = 5000, valid = 4980, rejected = 20
+  REJECTED line 250: amount is not numeric  <P00250|192500250|Student 250|11|Stop 0|2027-03-31|abc>
+  REJECTED line 500: empty line  <>
+  REJECTED line 750: register number is not 9 digits  <P00750|12345|Student 750|11|Stop 0|2027-03-31|18500.00>
+  REJECTED line 1000: invalid validity date  <P01000|192501000|Student 1000|1|Stop 0|2027-13-45|18500.00>
+  REJECTED line 1250: duplicate pass id P00001  <P00001|192501250|Student 1250|11|Stop 0|2027-03-31|18500.00>
+  REJECTED line 1500: amount must be greater than zero  <P01500|192501500|Student 1500|1|Stop 0|2027-03-31|-500.00>
+  REJECTED line 1750: wrong field count (6 instead of 7)  <P01750|192501750|Student 1750|5|Porur|2027-03-31>
+  REJECTED line 2000: amount is not numeric  <P02000|192502000|Student 2000|1|Stop 0|2027-03-31|abc>
+  REJECTED line 2250: empty line  <>
+  REJECTED line 2500: register number is not 9 digits  <P02500|12345|Student 2500|1|Stop 0|2027-03-31|18500.00>
+  REJECTED line 2750: invalid validity date  <P02750|192502750|Student 2750|11|Stop 0|2027-13-45|18500.00>
+  REJECTED line 3000: duplicate pass id P00001  <P00001|192503000|Student 3000|1|Stop 0|2027-03-31|18500.00>
+  REJECTED line 3250: amount must be greater than zero  <P03250|192503250|Student 3250|11|Stop 0|2027-03-31|-500.00>
+  REJECTED line 3500: wrong field count (6 instead of 7)  <P03500|192503500|Student 3500|5|Porur|2027-03-31>
+  REJECTED line 3750: amount is not numeric  <P03750|192503750|Student 3750|11|Stop 0|2027-03-31|abc>
+  REJECTED line 4000: empty line  <>
+  REJECTED line 4250: register number is not 9 digits  <P04250|12345|Student 4250|11|Stop 0|2027-03-31|18500.00>
+  REJECTED line 4500: invalid validity date  <P04500|192504500|Student 4500|1|Stop 0|2027-13-45|18500.00>
+  REJECTED line 4750: duplicate pass id P00001  <P00001|192504750|Student 4750|11|Stop 0|2027-03-31|18500.00>
+  REJECTED line 5000: amount must be greater than zero  <P05000|192505000|Student 5000|1|Stop 0|2027-03-31|-500.00>
+
+=== Migration === loaded 4980 rows in 697 ms (batch 1000, single transaction)
+table check: rows=4980 min=P00001 max=P04999 total amount=97130000.00
+reconciliation: valid(4980) + rejected(20) = 5000 = lines read(5000)
+
+=== DatabaseMetaData ===
+Database product : MariaDB 10.11.14-MariaDB-0ubuntu0.24.04.1
+Driver           : MariaDB Connector/J 2.7.6
+JDBC URL         : jdbc:mariadb://localhost:3306/buspass_test
+Available tables : bus_pass users 

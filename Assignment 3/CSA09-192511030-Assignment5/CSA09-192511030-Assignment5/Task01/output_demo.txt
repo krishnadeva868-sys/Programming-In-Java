@@ -1,0 +1,18 @@
+=== PassStoreDemo ===
+--- supplied example (TODO 1) ---
+find(P1003) -> Pass[id=P1003, regNo=192511003, name=Divya S, route=14, stop=Guindy, validity=2027-03-31, amount=19000.0]
+find(P1002) -> null   (damaged line: only 3 fields)
+--- test table ---
+normal case      find(P1001) -> Pass[id=P1001, regNo=192511001, name=Arun Kumar, route=12, stop=Poonamallee, validity=2027-03-31, amount=18500.0]
+missing id       find(P9999) -> null
+search continues past damaged P1002/P1005, find(P1006) -> Pass[id=P1006, regNo=192511006, name=Rahul, route=12, stop=Koyambedu, validity=2027-03-31, amount=18500.0]
+damaged amount   find(P1005) -> null
+--- add ---
+after add, find(P1007) -> Pass[id=P1007, regNo=192511007, name=Sneha, route=14, stop=T Nagar, validity=2027-03-31, amount=19000.0]
+--- list route 14 ---
+  Pass[id=P1003, regNo=192511003, name=Divya S, route=14, stop=Guindy, validity=2027-03-31, amount=19000.0]
+  Pass[id=P1007, regNo=192511007, name=Sneha, route=14, stop=T Nagar, validity=2027-03-31, amount=19000.0]
+--- missing file ---
+IOException handled: NoSuchFileException -> start with an empty store
+--- HashMap load ---
+valid records = 5, damaged lines skipped = 3

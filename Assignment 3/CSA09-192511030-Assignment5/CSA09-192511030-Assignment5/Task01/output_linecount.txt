@@ -1,0 +1,18 @@
+=== LineCountBench ===
+Size    Method                        Lines   read calls    Time ms
+1 MB    unbuffered read()             22796      1048616      433.3
+1 MB    BufferedInputStream           22796      1048616       24.8
+1 MB    byte[8192] buffer             22796          129        5.1
+1 MB    Files.readAllLines            22796          n/a       34.5
+        (file size = 1048616 bytes; one-byte reads predicted = size + 1 = 1048617)
+10 MB   unbuffered read()            227952     10485792     2262.2
+10 MB   BufferedInputStream          227952     10485792      183.0
+10 MB   byte[8192] buffer            227952         1281       19.9
+10 MB   Files.readAllLines           227952          n/a       49.4
+        (file size = 10485792 bytes; one-byte reads predicted = size + 1 = 10485793)
+50 MB   unbuffered read()           1139757     52428822    11506.5
+50 MB   BufferedInputStream         1139757     52428822      938.6
+50 MB   byte[8192] buffer           1139757         6401       30.4
+50 MB   Files.readAllLines          1139757          n/a      325.8
+        (file size = 52428822 bytes; one-byte reads predicted = size + 1 = 52428823)
+Memory on 50 MB file: streaming count ~ 0 MB extra, readAllLines list of 1139757 lines ~ 99 MB extra

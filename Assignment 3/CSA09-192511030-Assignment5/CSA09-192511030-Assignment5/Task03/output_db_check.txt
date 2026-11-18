@@ -1,0 +1,45 @@
+$ mysql> SHOW DATABASES LIKE "buspass_test";
++-------------------------+
+| Database (buspass_test) |
++-------------------------+
+| buspass_test            |
++-------------------------+
+
+$ mysql> DESCRIBE bus_pass;
++------------+--------------+------+-----+---------+-------+
+| Field      | Type         | Null | Key | Default | Extra |
++------------+--------------+------+-----+---------+-------+
+| pass_id    | varchar(10)  | NO   | PRI | NULL    |       |
+| reg_no     | char(9)      | NO   |     | NULL    |       |
+| name       | varchar(60)  | NO   |     | NULL    |       |
+| route_no   | int(11)      | NO   | MUL | NULL    |       |
+| boarding   | varchar(60)  | NO   |     | NULL    |       |
+| valid_till | date         | NO   |     | NULL    |       |
+| amount     | decimal(8,2) | NO   |     | NULL    |       |
++------------+--------------+------+-----+---------+-------+
+
+$ mysql> SELECT COUNT(*), MIN(pass_id), MAX(pass_id) FROM bus_pass;   (after DecisionBench)
++----------+--------------+--------------+
+| COUNT(*) | MIN(pass_id) | MAX(pass_id) |
++----------+--------------+--------------+
+|   800000 | P0000000     | P0799999     |
++----------+--------------+--------------+
+
+$ mysql> SELECT * FROM bus_pass WHERE route_no = 7 LIMIT 5;
++----------+-----------+------------+----------+----------+------------+----------+
+| pass_id  | reg_no    | name       | route_no | boarding | valid_till | amount   |
++----------+-----------+------------+----------+----------+------------+----------+
+| P0000006 | 192000000 | Student 6  |        7 | Stop 6   | 2027-03-31 | 18500.00 |
+| P0000026 | 192000000 | Student 26 |        7 | Stop 26  | 2027-03-31 | 18500.00 |
+| P0000046 | 192000000 | Student 46 |        7 | Stop 46  | 2027-03-31 | 18500.00 |
+| P0000066 | 192000000 | Student 66 |        7 | Stop 16  | 2027-03-31 | 18500.00 |
+| P0000086 | 192000000 | Student 86 |        7 | Stop 36  | 2027-03-31 | 18500.00 |
++----------+-----------+------------+----------+----------+------------+----------+
+
+$ mysql> SHOW INDEX FROM bus_pass;
++------------+-------------+------------+
+| INDEX_NAME | COLUMN_NAME | NON_UNIQUE |
++------------+-------------+------------+
+| PRIMARY    | pass_id     |          0 |
+| idx_route  | route_no    |          1 |
++------------+-------------+------------+

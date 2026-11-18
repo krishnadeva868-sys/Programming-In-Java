@@ -1,0 +1,4 @@
+Scale: 800000 passes (100 x 8,000), 200 random look-ups
+Text file   : 48 MB; scan per search = 62.8 ms (avg of 10); 200 searches = 12.6 s
+Serialized  : file 59 MB, heap for HashMap ~ 233 MB, write 1788 ms, read (whole file, every start-up) 1454 ms, 200 look-ups 0.94 ms
+Database    : batch load of 800000 rows 13.7 s; 200 PK look-ups 19.6 ms total (0.10 ms each); list-by-route count (index) 3.8 ms; app heap stays small

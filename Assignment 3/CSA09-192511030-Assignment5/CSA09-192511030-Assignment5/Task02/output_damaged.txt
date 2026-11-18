@@ -1,0 +1,16 @@
+=== DamagedDataTest ===
+Line Parsed?  Content
+1    OK       P2001|192511001|Arun Kumar|12|Poonamallee|2027-03-31|18500.00
+2    DAMAGED  P2002|192511002|Priya|12|Porur|2027-03-31
+3    DAMAGED  P2003|192511003|Divya|14|Guindy|2027-03-31|18500.00|EXTRA
+4    DAMAGED  P2004|192511004|Karthik|12|Adyar|2027-03-31|abc
+5    DAMAGED  <empty line>
+6    DAMAGED  P2005|1925|Meena|12|Adyar|2027-03-31|18500.00
+7    DAMAGED  P2006|192511006|Rahul|12|Koyambedu|2027-02-30|18500.00
+8    OK       P2007|192511007|Sneha|14|T Nagar|2027-03-31|19000.00
+valid = 2, damaged = 6 (program did not crash)
+find(P2007) after 6 damaged lines -> Pass[id=P2007, regNo=192511007, name=Sneha, route=14, stop=T Nagar, validity=2027-03-31, amount=19000.0]
+find(P2004) (non-numeric amount)   -> null
+listByRoute(12) -> 1 valid pass(es)
+naive parse of line 2 -> ArrayIndexOutOfBoundsException
+naive parse of line 4 -> NumberFormatException: For input string: "abc"

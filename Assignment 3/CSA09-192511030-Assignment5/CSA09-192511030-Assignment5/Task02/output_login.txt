@@ -1,0 +1,21 @@
+=== LoginDemo ===
+Test (user | password)       UNSAFE     PREPARED  
+[1 valid login]  user=admin  password=admin123
+    SQL sent : SELECT * FROM users WHERE username='admin' AND password='admin123'
+    result   : UNSAFE=ACCEPTED | PREPARED=ACCEPTED
+[2 wrong password]  user=admin  password=wrong
+    SQL sent : SELECT * FROM users WHERE username='admin' AND password='wrong'
+    result   : UNSAFE=rejected | PREPARED=rejected
+[3 comment injection]  user=admin' --   password=anything
+    SQL sent : SELECT * FROM users WHERE username='admin' -- ' AND password='anything'
+    result   : UNSAFE=ACCEPTED | PREPARED=rejected
+[4 always-true injection]  user=' OR '1'='1  password=' OR '1'='1
+    SQL sent : SELECT * FROM users WHERE username='' OR '1'='1' AND password='' OR '1'='1'
+    result   : UNSAFE=ACCEPTED | PREPARED=rejected
+[5 password-only injection]  user=student  password=x' OR '1'='1
+    SQL sent : SELECT * FROM users WHERE username='student' AND password='x' OR '1'='1'
+    result   : UNSAFE=ACCEPTED | PREPARED=rejected
+[6 quote in a real name]  user=o'brien  password=pw
+    SQL sent : SELECT * FROM users WHERE username='o'brien' AND password='pw'
+    SQL error: (conn=4) You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'brien' AND password='pw'' at line 1
+    result   : UNSAFE=rejected | PREPARED=rejected
