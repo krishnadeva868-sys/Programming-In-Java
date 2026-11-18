@@ -1,0 +1,6 @@
+Load all 100,000 rows :     49.0 ms, ~  4.7 MB of row objects kept in the table model
+Page of 100 rows, OFFSET     0 :     1.87 ms (100 rows)
+Page of 100 rows, OFFSET 50000 :     0.73 ms (100 rows)
+Page of 100 rows, OFFSET 99900 :     1.56 ms (100 rows)
+One page kept in memory : ~0.01 MB
+(A 100,000-row load on the Event Dispatch Thread would freeze the window for the whole load time; a SwingWorker avoids the freeze but not the memory cost.)

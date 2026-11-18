@@ -1,0 +1,5 @@
+Non-blank lines per version (whole file):
+ConverterActionListener 47 (baseline)
+ConverterNamedInner 50 (+3)
+ConverterAnonymous 49 (+2)
+ConverterLambda 48 (+1)

@@ -1,0 +1,11 @@
+--- FeeService tests (validation happens in the service, not in the window) ---
+reg=192511039        amount=5000   -> OK  receipt #1, balance 20000.0
+reg=19251            amount=100    -> REJECTED: Register number must be exactly 9 digits.
+reg=192511039        amount=abc    -> REJECTED: Amount must be a number.
+reg=192511039        amount=-5     -> REJECTED: Amount must be greater than zero.
+reg=192511040        amount=99999  -> REJECTED: Amount exceeds the due fee of 5000.00.
+reg=192511999        amount=100    -> REJECTED: No fee record found for 192511999.
+reg=1' OR '1'='1     amount=100    -> REJECTED: Register number must be exactly 9 digits.
+--- GUI tests ---
+valid payment  -> 'Payment successful. Receipt #1', Receipt enabled = true
+invalid regNo  -> 'Register number must be exactly 9 digits.'

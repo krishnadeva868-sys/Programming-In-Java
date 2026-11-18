@@ -1,0 +1,12 @@
+# run once inside this folder, then push (create the repo CSA09-192511039-Assignment4 on GitHub first)
+git init
+git add Task01 && git commit -m "Task01: GUI design review - FeeService, FeePanel, tests"
+git add Task02 && git commit -m "Task02: appointment desk - event design, doctor cache"
+git add Task03 && git commit -m "Task03: library search layout and resize tests"
+git add Task04 && git commit -m "Task04: drawing pad forensics and repair"
+git add Task05 && git commit -m "Task05: currency converter in four event styles"
+git add Task06 && git commit -m "Task06: event registration app, SQL script, paging test"
+git add README.md .gitignore Assignment4_Report.pdf && git commit -m "README and report"
+git branch -M main
+git remote add origin https://github.com/<your-username>/CSA09-192511039-Assignment4.git
+git push -u origin main

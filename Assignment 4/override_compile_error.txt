@@ -1,0 +1,4 @@
+demo/TypoWithOverride.java:5: error: method does not override or implement a method from a supertype
+    @Override public void mouseClick(MouseEvent e) { }     // typo: the real method is mouseClicked
+    ^
+1 error
